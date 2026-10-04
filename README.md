@@ -34,7 +34,7 @@ The objective is to use the initial cues to locate the rescue target in a comple
 - A standardized benchmark framework under `benchmark/`.
 - Baseline adapters and runners for multiple embodied navigation models, including SG-Nav with RGB-D mapping.
 - An automatic data collection pipeline under `example/RescueDataCollection.py`.
-- A planned Hugging Face dataset release with approximately 400K expert steps.
+- A public [Hugging Face dataset](https://huggingface.co/datasets/WuKui-buaa/RescueBench/tree/main) with ground-truth trajectories and evaluation assets.
 
 ---
 
@@ -136,7 +136,7 @@ The following examples show RescueBench episodes across different maps, agents, 
 | Test point configs | `gym_rescue/envs/setting/test_jsonl/` | Test configurations for different difficulty levels |
 | Data collection pipeline | `example/RescueDataCollection.py` | Automatic expert trajectory and interaction data collection |
 | Human control example | `example/Rescue_HumanControl.py` | Human-control interface for trajectory collection and debugging |
-| Dataset | `https://huggingface.co/datasets/WuKui-buaa/RescueBench/tree/main` | Oracle trajectories across test dataset |
+| Dataset | [RescueBench on Hugging Face](https://huggingface.co/datasets/WuKui-buaa/RescueBench/tree/main) | Ground-truth trajectories and evaluation assets |
 
 ---
 
@@ -144,8 +144,8 @@ The following examples show RescueBench episodes across different maps, agents, 
 
 | Item | Link / Description |
 |------|--------------------|
-| Collected Oracle trajectories |  `https://huggingface.co/datasets/WuKui-buaa/RescueBench/tree/main` |
-| Contents | Oracle trajectories used in paper  |
+| Collected Oracle trajectories | [RescueBench on Hugging Face](https://huggingface.co/datasets/WuKui-buaa/RescueBench/tree/main) |
+| Contents | Ground-truth trajectories, environment binaries, and demonstration assets |
 | Related pipeline | `example/RescueDataCollection.py` |
 
 The dataset corresponds to the oracle reference trajectories mentioned in the paper. Each episode records a complete rescue trajectory, including navigation to the injured person, rescue interaction, return navigation, and handoff. 
@@ -165,7 +165,7 @@ Example:
 
 ```bash
 # 1) Clone this repository
-git clone https://github.com/wukui-muc/RescueBench
+git clone https://github.com/UnrealZoo/RescueBench.git
 
 # 2) Clone third-party model repositories as needed
 git clone https://github.com/jzhzhang/Uni-NaVid
@@ -197,7 +197,7 @@ SG-Nav additionally requires its upstream model dependencies and the [RescueBenc
 We recommend using [Anaconda](https://www.anaconda.com/download) or Miniconda to manage Python environments.
 
 ```bash
-git clone https://github.com/wukui-muc/RescueBench
+git clone https://github.com/UnrealZoo/RescueBench.git
 cd RescueBench
 pip install -e .
 ```
@@ -370,7 +370,7 @@ python example/RescueDataCollection.py \
     --video-dir /path/to/auto_videos
 ```
 
-Before publishing the dataset, the Hugging Face dataset card should include the directory layout, `.pt` field definitions, train/validation split, relation to `test_jsonl`, license, usage limitations, environment version, and generation parameters.
+For reproducibility, the [Hugging Face dataset card](https://huggingface.co/datasets/WuKui-buaa/RescueBench) should document the directory layout, `.pt` field definitions, train/validation split, relation to `test_jsonl`, license, usage limitations, environment version, and generation parameters.
 
 ---
 
